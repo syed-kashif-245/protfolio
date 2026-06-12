@@ -9,7 +9,7 @@ import Projects from './components/Projects'
 import Journey from './components/Journey'
 import Footer from './components/Footer'
 import Frontend from './components/Frontend'
-import Ai from "./components/Ai";
+import AI from "./components/AI";
 
 function Home() {
   return (
@@ -48,7 +48,7 @@ const App = () => {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/frontend" element={<Frontend />} />
-      <Route path="/Ai" element={<Ai />} />
+    <Route path="/ai" element={<AI />} />
     </Routes>
   )
 }

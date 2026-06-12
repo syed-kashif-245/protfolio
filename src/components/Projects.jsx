@@ -31,7 +31,7 @@ const Projects = () => {
       
       <div className='flex flex-wrap justify-center gap-12'>
 
-       <Link to="/Ai">
+      <Link to="/ai">
 
   <Card3
     img1="/image.png"
