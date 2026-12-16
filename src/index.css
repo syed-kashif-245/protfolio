@@ -1,4 +1,73 @@
 @import "tailwindcss";
+
+/* Mobile-first responsive utilities */
+@layer utilities {
+  /* Fluid typography */
+  .text-fluid-xs {
+    font-size: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  }
+  .text-fluid-sm {
+    font-size: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+  }
+  .text-fluid-base {
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+  }
+  .text-fluid-lg {
+    font-size: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
+  }
+  .text-fluid-xl {
+    font-size: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+  }
+  .text-fluid-2xl {
+    font-size: clamp(1.5rem, 1.25rem + 1.25vw, 2rem);
+  }
+  .text-fluid-3xl {
+    font-size: clamp(1.875rem, 1.5rem + 1.875vw, 2.5rem);
+  }
+  .text-fluid-4xl {
+    font-size: clamp(2.25rem, 1.75rem + 2.5vw, 3rem);
+  }
+  .text-fluid-5xl {
+    font-size: clamp(3rem, 2rem + 5vw, 4rem);
+  }
+  .text-fluid-6xl {
+    font-size: clamp(3.75rem, 2.5rem + 6.25vw, 5rem);
+  }
+  .text-fluid-7xl {
+    font-size: clamp(4.5rem, 3rem + 7.5vw, 6rem);
+  }
+
+  /* Fluid spacing */
+  .space-fluid-x {
+    gap: clamp(0.5rem, 0.25rem + 1.25vw, 1.5rem);
+  }
+  .space-fluid-y {
+    gap: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  }
+
+  /* Responsive container padding */
+  .container-fluid {
+    padding-left: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+    padding-right: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  }
+
+  /* Touch-friendly targets */
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Prevent horizontal overflow */
+  .no-scroll-x {
+    overflow-x: hidden;
+  }
+
+  /* Smooth transitions for mobile */
+  .transition-mobile {
+    transition: all 0.3s ease;
+  }
+}
+
 @keyframes float {
   0% {
     transform: translateY(0px);
@@ -16,21 +85,53 @@
 .float-animation {
   animation: float 3s ease-in-out infinite;
 }
-@keyframes float {
-  0% {
-    transform: translateY(0px);
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 640px) {
+  .mobile-hidden {
+    display: none;
   }
-  50% {
-    transform: translateY(-15px);
+
+  .mobile-full {
+    width: 100%;
   }
-  100% {
-    transform: translateY(0px);
+
+  .mobile-text-center {
+    text-align: center;
   }
 }
 
-.float-animation {
-  animation: float 3s ease-in-out infinite;
+/* Tablet adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .tablet-hidden {
+    display: none;
+  }
 }
-html {
-  scroll-behavior: smooth;
+
+/* Ensure images never overflow */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Focus states for accessibility */
+*:focus-visible {
+  outline: 2px solid oklch(55.8% 0.288 302.321);
+  outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
